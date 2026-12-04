@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康数据同步</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f2f4f7; color: #1a1a1a; }
+  .app { max-width: 430px; margin: 0 auto; background: #f2f4f7; min-height: 100vh; }
+  header { background: #fff; padding: 18px 20px 12px; border-bottom: 1px solid #eee; }
+  header h1 { font-size: 20px; font-weight: 600; }
+  header p { font-size: 13px; color: #888; margin-top: 4px; }
+  .tabs { display: flex; background: #fff; border-bottom: 1px solid #eee; }
+  .tabs button { flex: 1; padding: 12px 0; font-size: 15px; border: none; background: none; color: #666; cursor: pointer; }
+  .tabs button.active { color: #1677ff; border-bottom: 2px solid #1677ff; font-weight: 600; }
+  .screen { display: none; padding: 16px; }
+  .screen.active { display: block; }
+  .card { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+  .card h2 { font-size: 17px; margin-bottom: 8px; }
+  .card p.desc { font-size: 14px; color: #555; line-height: 1.7; }
+  .scope-list { list-style: none; margin-top: 10px; }
+  .scope-list li { font-size: 14px; color: #333; padding: 7px 0; border-bottom: 1px solid #f2f2f2; }
+  .scope-list li:last-child { border-bottom: none; }
+  .scope-list li::before { content: "✓ "; color: #1677ff; font-weight: 700; }
+  .btn { display: block; width: 100%; margin-top: 16px; padding: 13px 0; font-size: 16px; color: #fff; background: #1677ff; border: none; border-radius: 10px; cursor: pointer; }
+  .note { font-size: 12px; color: #999; line-height: 1.7; margin-top: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #f2f2f2; }
+  .row:last-child { border-bottom: none; }
+  .row .label { font-size: 14px; color: #666; }
+  .row .label small { display: block; font-size: 11px; color: #aaa; margin-top: 2px; }
+  .row .value { font-size: 20px; font-weight: 600; }
+  .row .value small { font-size: 12px; color: #888; font-weight: 400; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: 2px; }
+  .tag.ok { background: #e6f7ee; color: #12805c; }
+  .tag.warn { background: #fff4e0; color: #c77a00; }
+  .tag.info { background: #e8f1ff; color: #1677ff; }
+  .goal { font-size: 13px; color: #555; line-height: 1.8; }
+  footer { text-align: center; font-size: 12px; color: #aaa; padding: 18px 0 28px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>健康数据同步</h1>
+    <p>个人健康记录 · 演示用示例数据</p>
+  </header>
+
+  <div class="tabs">
+    <button id="tab-auth" class="active" onclick="show('auth')">连接授权</button>
+    <button id="tab-data" onclick="show('data')">我的数据</button>
+  </div>
+
+  <!-- 屏幕一：授权页 -->
+  <div id="screen-auth" class="screen active">
+    <div class="card">
+      <h2>连接华为运动健康</h2>
+      <p class="desc">把你的华为体脂秤数据自动同步到自己的健康记录里，用来看体重、体脂和肌肉的变化趋势。</p>
+      <ul class="scope-list">
+        <li>体重、BMI</li>
+        <li>体脂率、脂肪量</li>
+        <li>肌肉量、骨骼肌</li>
+        <li>内脏脂肪等级</li>
+        <li>基础代谢、身体水分</li>
+        <li>骨盐、蛋白质率</li>
+      </ul>
+      <p class="desc" style="margin-top:12px;">授权范围：读取身体成分数据（Body fat read）</p>
+      <button class="btn" onclick="alert('演示页面：实际授权将在华为官方授权页完成')">连接华为运动健康</button>
+      <p class="note">仅读取你本人的华为账号数据，不分享给任何第三方。<br>
+      随时可以在华为运动健康 App → 我的 → 隐私管理 → 数据共享与授权里撤销授权。<br>
+      数据保存在你自己的服务器上，不用于任何商业用途。</p>
+    </div>
+  </div>
+
+  <!-- 屏幕二：数据展示页 -->
+  <div id="screen-data" class="screen">
+    <div class="card">
+      <h2>最新一次称重 <span class="tag info">2026-11-30</span><span class="tag info">示例数据</span></h2>
+      <div class="row">
+        <div class="label">体重<small>目标：稳住或微降</small></div>
+        <div class="value">68.5 <small>kg</small></div>
+      </div>
+      <div class="row">
+        <div class="label">体脂率<small>目标 ≤ 21.5%</small></div>
+        <div class="value">22.0 <small>%</small><span class="tag warn">未达标</span></div>
+      </div>
+      <div class="row">
+        <div class="label">瘦体重</div>
+        <div class="value">53.43 <small>kg</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>身体成分 <span class="tag info">2026-11-12</span></h2>
+      <div class="row">
+        <div class="label">骨骼肌<small>目标 ≥ 27.6kg</small></div>
+        <div class="value">28.5 <small>kg</small><span class="tag ok">已达标</span></div>
+      </div>
+      <div class="row">
+        <div class="label">内脏脂肪<small>目标：继续改善</small></div>
+        <div class="value">7.0 <small>级</small><span class="tag ok">正常</span></div>
+      </div>
+      <p class="note">以上均为演示用示例数据，非真实测量值。</p>
+    </div>
+
+    <div class="card">
+      <h2>目标</h2>
+      <p class="goal">· 体脂率 ≤ 21.5%：示例 22.0%，未达标<br>
+      · 骨骼肌 ≥ 27.6kg：示例 28.5kg，已达标<br>
+      · 内脏脂肪：示例 7.0 级，正常</p>
+      <p class="note">数据来源：演示用示例数据<br>页面用途：华为 Health Service Kit 申请展示</p>
+    </div>
+  </div>
+
+  <footer>个人项目 · 仅本人使用 · 本页为演示用示例数据</footer>
+</div>
+
+<script>
+function show(which) {
+  document.getElementById('screen-auth').classList.toggle('active', which === 'auth');
+  document.getElementById('screen-data').classList.toggle('active', which === 'data');
+  document.getElementById('tab-auth').classList.toggle('active', which === 'auth');
+  document.getElementById('tab-data').classList.toggle('active', which === 'data');
+}
+</script>
+</body>
+</html>
